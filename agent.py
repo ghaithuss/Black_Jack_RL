@@ -59,5 +59,7 @@ def training_game(agent,eps):
     return list_p,reward
 
 def learn(agent,list_p,reward):
-     eps=1
-     
+    for pair in list_p:
+        agent.totals[pair] = agent.totals.get(pair, 0) + reward
+        agent.counts[pair] = agent.counts.get(pair, 0) + 1
+
