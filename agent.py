@@ -4,14 +4,13 @@ from game import Game
 class Agent:
 
     def __init__(self):
-        self.totals={}
-        self.counts={}
+        self.q={}
+       
 
     def get_q(self,state,move):
-        try:
-            return self.totals[(state,move)]/self.counts[(state,move)]
-        except KeyError:
-            return 0.0
+   
+            return self.q.get((state,move),0)
+        
     def choose_move(self,state,eps):
       
         moves=[0,1]
@@ -58,8 +57,8 @@ def training_game(agent,eps):
             print("tie")
     return list_p,reward
 
-def learn(agent,list_p,reward):
+def learn(agent,list_p,reward,alpha):
+    
     for pair in list_p:
-        agent.totals[pair] = agent.totals.get(pair, 0) + reward
-        agent.counts[pair] = agent.counts.get(pair, 0) + 1
+        agent.q[pair]=agent.q.get(pair,0)+alpha*(reward-agent.q.get(pair,0))
 
